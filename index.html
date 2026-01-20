@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Meme & Poster Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 AI Meme & Poster Generator</h1>
+            <p class="subtitle">Create stunning memes and posters in seconds with AI-powered captions</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h2>Choose Type</h2>
+                    <div class="type-buttons">
+                        <button class="type-btn active" data-type="meme">Meme</button>
+                        <button class="type-btn" data-type="poster">Poster</button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2>Templates</h2>
+                    <div class="templates-grid" id="templatesGrid">
+                        <!-- Templates will be dynamically loaded -->
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2>Upload Image</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <label for="imageInput" class="upload-label">
+                            <span class="upload-icon">📷</span>
+                            <span>Click to upload</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2>AI Caption Generator</h2>
+                    <div class="caption-generator">
+                        <input type="text" id="captionPrompt" placeholder="Describe your meme/poster...">
+                        <button class="generate-btn" id="generateCaptionBtn">
+                            <span>✨ Generate Caption</span>
+                        </button>
+                        <div class="generated-captions" id="generatedCaptions"></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2>Text Customization</h2>
+                    <div class="text-controls">
+                        <div class="control-group">
+                            <label>Top Text</label>
+                            <input type="text" id="topText" placeholder="Enter top text...">
+                        </div>
+                        <div class="control-group">
+                            <label>Bottom Text</label>
+                            <input type="text" id="bottomText" placeholder="Enter bottom text...">
+                        </div>
+                        <div class="control-group">
+                            <label>Font Size</label>
+                            <input type="range" id="fontSize" min="20" max="100" value="40">
+                            <span id="fontSizeValue">40px</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Text Color</label>
+                            <input type="color" id="textColor" value="#ffffff">
+                        </div>
+                        <div class="control-group">
+                            <label>Font Family</label>
+                            <select id="fontFamily">
+                                <option value="Impact">Impact</option>
+                                <option value="Arial">Arial</option>
+                                <option value="Comic Sans MS">Comic Sans MS</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Verdana">Verdana</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <button class="download-btn" id="downloadBtn">💾 Download</button>
+                    <button class="reset-btn" id="resetBtn">🔄 Reset</button>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <main class="canvas-area">
+                <div class="canvas-container">
+                    <canvas id="memeCanvas"></canvas>
+                    <div class="canvas-overlay" id="canvasOverlay">
+                        <div class="top-text" id="topTextOverlay"></div>
+                        <div class="bottom-text" id="bottomTextOverlay"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
